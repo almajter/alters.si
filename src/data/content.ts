@@ -46,7 +46,7 @@ export const pipeline = {
   },
   handoff: 'image + chart',
   cluster: {
-    title: 'Kubernetes · 3 VMs',
+    title: 'Kubernetes · 4 VMs',
     href: 'https://github.com/almajter/homelab',
     argo: `synced chart ${build.chart}`,
     nodes: ['k8s-w-01', 'k8s-w-02'],
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     color: '#fe750e',
     visual: 'home-server',
     description:
-      'One Proxmox host running a three-node kubeadm cluster. Terraform creates the VMs, Ansible sets them up, Argo CD deploys everything on the cluster, and public traffic comes in through a Cloudflare tunnel, so no ports are open at home.',
+      'One Proxmox host running a four-node kubeadm cluster, one node with a GPU. Terraform creates the VMs, Ansible sets them up, Argo CD deploys everything on the cluster, and public traffic comes in through a Cloudflare tunnel, so no ports are open at home.',
     tech: [
       { label: 'Proxmox', icon: 'proxmox' },
       { label: 'Kubernetes', icon: 'kubernetes' },
@@ -98,6 +98,7 @@ export const projects: Project[] = [
       { label: 'Ansible', icon: 'ansible' },
       { label: 'Argo CD', icon: 'argo' },
       { label: 'Cilium', icon: 'cilium' },
+      { label: 'Prometheus', icon: 'prometheus' },
       { label: 'Cloudflare', icon: 'cloudflare' },
     ],
     links: [github('almajter/homelab')],
@@ -192,16 +193,19 @@ export const homeServer = {
   hostTitle: 'Proxmox VE · kubeadm',
   vms: [
     { name: 'k8s-cp-01', role: 'control plane', load: 0.35 },
-    { name: 'k8s-w-01', role: 'worker · nginx pod', load: 0.6 },
-    { name: 'k8s-w-02', role: 'worker · nginx pod', load: 0.48 },
+    { name: 'k8s-w-01', role: 'worker · web apps', load: 0.6 },
+    { name: 'k8s-w-02', role: 'worker · web apps', load: 0.48 },
+    { name: 'k8s-gpu-01', role: 'GPU · RTX 3090', load: 0.25 },
   ],
-  vmCaption: '3 VMs, created by Terraform, set up by Ansible',
+  vmCaption: '4 VMs, created by Terraform, set up by Ansible',
   selfHosted: [
     { label: 'Argo CD', icon: 'argo', where: 'on Kubernetes' },
     { label: 'GitLab + runner', icon: 'gitlab', where: 'own container', href: 'https://gitlab.alters.si' },
     { label: 'Image registry', icon: 'docker' },
     { label: 'Cilium', icon: 'cilium' },
     { label: 'Traefik', icon: 'traefikproxy' },
+    { label: 'Prometheus + Grafana', icon: 'prometheus' },
+    { label: 'CloudNativePG', icon: 'postgresql' },
   ],
   // Public traffic: Cloudflare → cloudflared + nginx in the proxy container → Traefik on the cluster.
   tunnel: {

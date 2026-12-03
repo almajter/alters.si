@@ -162,7 +162,8 @@ import { homeServer as h } from '../../data/content';
     text-transform: uppercase;
   }
   .hosted ul {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin: 0;
     padding: 0;
@@ -184,6 +185,7 @@ import { homeServer as h } from '../../data/content';
     background: var(--bg);
     color: var(--ink);
     text-decoration: none;
+    white-space: nowrap;
   }
   .hosted li > a:hover {
     border-color: var(--accent);
