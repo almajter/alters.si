@@ -89,6 +89,17 @@ const year = new Date().getFullYear();
       <section id="contact" class="contact wrap" aria-labelledby="contact-title">
         <h2 id="contact-title" class="section-label"><i></i>{contact.label}</h2>
         <a class="email" href={`mailto:${contact.email}`}>{contact.email} <span aria-hidden="true">↗</span></a>
+        <ul class="contact-links">
+          {
+            contact.links.map((l) => (
+              <li>
+                <a href={l.href}>
+                  {l.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </section>
     </main>
 
@@ -511,6 +522,22 @@ const year = new Date().getFullYear();
   .email span {
     margin-left: 0.3em;
     font-size: 0.8em;
+  }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .contact-links a {
+    color: var(--muted);
+    font: 15px var(--mono);
+    text-decoration: none;
+  }
+  .contact-links a:hover {
+    color: var(--accent);
   }
 
   /* Footer */

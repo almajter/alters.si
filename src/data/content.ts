@@ -240,6 +240,10 @@ export const obees = {
 export const contact = {
   label: 'Contact',
   email: 'maj@alters.si',
+  links: [
+    { label: 'GitHub', href: 'https://github.com/almajter' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/maj-alter-330648218/' },
+  ],
 };
 
 export const footer = { status: 'Served from a home server' };
