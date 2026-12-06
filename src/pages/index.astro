@@ -9,6 +9,21 @@ import { contact, footer, nav, profile, projects, projectsIntro } from '../data/
 
 const pageTitle = `${profile.name} · ${profile.title}`;
 const year = new Date().getFullYear();
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: 'https://alters.si/',
+  jobTitle: profile.title,
+  description: profile.description,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Ljubljana',
+    addressCountry: 'SI',
+  },
+  sameAs: profile.sameAs,
+};
 ---
 
 <html lang="en">
@@ -20,12 +35,14 @@ const year = new Date().getFullYear();
     <link rel="canonical" href="https://alters.si/" />
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" as="font" type="font/woff2" href={groteskLatin} crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://alters.si/" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={profile.description} />
     <meta property="og:image" content="https://alters.si/projects/obees/obees-render.jpg" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
 
   <body>

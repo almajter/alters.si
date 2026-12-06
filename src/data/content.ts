@@ -28,6 +28,8 @@ export const profile = {
   badge: { strong: 'Ljubljana', rest: 'Slovenia' },
   intro: 'I build custom software end to end, and the platforms it runs on.',
   pill: { long: 'Self-hosted on my own home server', short: 'Self-hosted' },
+  // Profile links for search engines (schema.org Person sameAs).
+  sameAs: ['https://github.com/almajter', 'https://www.linkedin.com/in/maj-alter-330648218/'],
 };
 
 export const nav = [
